@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eldar söy, günün yaxşı keçsin!</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;text-align:center;
+ font-family:Arial,sans-serif;color:white;
+ background:linear-gradient(135deg,#13051f,#38104d,#85004f);
+}
+.card{
+ width:100%;max-width:480px;padding:35px 22px;
+ border:1px solid #ffffff30;border-radius:25px;
+ background:#ffffff12;box-shadow:0 15px 50px #0008;
+}
+h1{font-size:35px;color:#ff72c6}
+p{color:#ddd}
+#result{
+ min-height:100px;margin:25px 0;padding:22px;
+ border-radius:15px;background:#ffffff15;
+ font-size:23px;font-weight:bold;
+ display:flex;align-items:center;justify-content:center;
+}
+button{
+ border:0;border-radius:14px;padding:16px 22px;
+ margin:6px;font-size:16px;font-weight:bold;cursor:pointer;
+}
+.main{background:#ff3fa4;color:white;font-size:19px}
+.other{background:white;color:#45103f}
+button:active{transform:scale(.96)}
+small{color:#bbb}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>ELDAR SÖY,<br>GÜNÜN YAXŞI KEÇSİN! 😂</h1>
+<p>Əsəbləşmisən? Gəl, bir az Eldarı söyək! 🤣</p>
+
+<div id="result">Eldarı söyməyə hazırsan? 😈</div>
+
+<button class="main" onclick="roast()">ELDARI SÖY 🤬</button>
+<br>
+<button class="other" onclick="copyText()">Yüngül söyüş 📋</button>
+<button class="other" onclick="shareText()">Paylaş 🚀</button>
+
+<p>Bu gün Eldara deyilən sözlər: <b id="count">0</b></p>
+<small>© Eldar klubu — Eldarı söymək pulsuzdur 😂</small>
+</div>
+
+<script>
+const words=[
+"Eldar ağzıva işiyim !",
+"Eldar sikim yaşayışıvı",
+"Eldar girdim çıxdım!",
+"Eldar yaşayışsız",
+"Eldar sikimi əm",
+"Eldar götə girən",
+"Eldar qandom"
+];
+
+let count=0;
+let current="Eldarı söyməyə hazırsan? 😈";
+
+function roast(){
+ current=words[Math.floor(Math.random()*words.length)];
+ document.getElementById("result").textContent=current;
+ count++;
+ document.getElementById("count").textContent=count;
+}
+
+function copyText(){
+ navigator.clipboard?.writeText(current)
+ .then(()=>alert("Kopyalandı! 😂"))
+ .catch(()=>alert(current));
+}
+
+function shareText(){
+ if(navigator.share){
+ navigator.share({title:"Eldar klubu",text:current,url:location.href});
+ }else{
+ copyText();
+ }
+}
+</script>
+</body>
+</html>
